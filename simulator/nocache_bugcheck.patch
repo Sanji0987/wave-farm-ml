@@ -1,0 +1,39 @@
+--- a/arraySubmergedSphereParfor.m
++++ b/arraySubmergedSphereParfor.m
+@@ -31,6 +31,7 @@
+ %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+ 
+ function [addedMass, dampingCoef, excForce] = arraySubmergedSphereParfor(array, wave, frequency, waveNumber, numApprox, varargin)
++global KR_CUTOFF; if isempty(KR_CUTOFF); KR_CUTOFF = 100; end   % a5_sim change: cut-off made settable (default 100 = original)
+ 
+ if nargin == 5
+     flag2D = 0;
+@@ -63,7 +64,7 @@
+ lambda = zeros(numSphere, 3, numSphere, 3);
+ F_exc = zeros(numSphere, 3, numWaveAngle);
+ 
+-M = containers.Map('KeyType','double','ValueType','any');
++M = containers.Map('KeyType','char','ValueType','any');   % ec4_checks bug check: exact-tuple string keys (no collisions)
+ fctrM = containers.Map('KeyType','double','ValueType','double');
+ lgM = containers.Map('KeyType','double','ValueType','any');
+ 
+@@ -129,7 +130,7 @@
+                 theta_laml = acos(vect(3)/r_laml);
+                 beta_laml = atan2(vect(2),vect(1));
+ 
+-                if K*Rlaml > 100     % 25/11/2019 Neglect interaction between buoys
++                if K*Rlaml > KR_CUTOFF     % a5_sim change (was: > 100)
+                     continue
+                 end
+                 
+@@ -149,8 +150,8 @@
+                         mdpm = md+m;
+                         
+                         % hashcode for the key
+-                        mparas = 173*(173*(173*(23*(n+nd)) + (z_l+z_lam)) + mdmm) + Rlaml;
+-                        pparas = 173*(173*(173*(23*(n+nd)) + (z_l+z_lam)) + mdpm) + Rlaml;
++                        mparas = sprintf('%d_%d_%.17g_%.17g', n+nd, mdmm, z_l+z_lam, Rlaml);   % ec4_checks bug check
++                        pparas = sprintf('%d_%d_%.17g_%.17g', n+nd, mdpm, z_l+z_lam, Rlaml);   % ec4_checks bug check
+                         
+ 
+ %                             funM = @(x)x.^(n+nd).*(x+K)./(x-K).*exp(x*(z_l+z_lam)).*besselj(m-md, x*Rlaml);

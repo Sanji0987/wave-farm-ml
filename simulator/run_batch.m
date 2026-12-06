@@ -4,6 +4,8 @@
 %   out.csv:     one row per layout: total power (W), q, seconds, then per-buoy power (W)
 args = argv(); addpath(args{1});
 global KR_CUTOFF; KR_CUTOFF = str2double(args{6});
+global SIM_EXACT_INTEGRALS; e_ = getenv("SIM_EXACT"); if ~isempty(e_), SIM_EXACT_INTEGRALS = str2double(e_); end   % ec4_checks: env SIM_EXACT=1 = bug-free integrals (sim_vec); unset/0 = cache-faithful
+sigterm_dumps_octave_core(false); sighup_dumps_octave_core(false); crash_dumps_octave_core(false);   % ec4_checks: no octave-workspace dump when stopped
 C = load(args{2}); L = csvread(args{3});
 kval = str2double(args{4}); dval = str2double(args{5});
 N = size(L, 2) / 2;

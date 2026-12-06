@@ -1,0 +1,7 @@
+{
+ "dataset_W": 4177658.97,
+ "simulated_W": 4069694.657981,
+ "kR": 100,
+ "sim_exact": 1,
+ "source": "simruns_vec2/best_perth49_kR100_exact.txt (dataset best, row 9211, vectorised simulator, SIM_EXACT=1)"
+}
